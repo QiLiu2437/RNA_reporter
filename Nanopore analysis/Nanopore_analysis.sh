@@ -9,7 +9,7 @@
 # output_folder="/lab/solexa_jaenisch/Qi_Xinlei/Nanopore_data_10312023/minimap2"
 
 # The Oxford Nanopore Technologies sequencing results comes as mutiple .fastq.gz files in a folder. Therefore, we should fuse them into a single file for convenience.
-cat "${Nanopore_FASTQ_folder}/*.fastq.gz" > ${merged_FASTQ_folder}/${Sample_name}_pass_merged.fq.gz
+cat "${Nanopore_FASTQ_folder}"/*.fastq.gz > ${merged_FASTQ_folder}/${Sample_name}_pass_merged.fq.gz
 
 # Minimap2 are used for mapping the long reads from Nanopore sequencing. 
 minimap2 -p 0.8 -ax map-ont -t 24 ${template_BSD_file} ${merged_FASTQ_folder}/${Sample_name}_pass_merged.fq.gz > ${output_folder}/${Sample_name}_pass_merged_p0.8_BSD.sam
