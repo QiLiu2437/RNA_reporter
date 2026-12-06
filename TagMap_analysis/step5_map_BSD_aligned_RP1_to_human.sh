@@ -24,4 +24,4 @@ seqtk subseq "$input_fastq_gz" "$input_read_name" > "$BSD_aligned_RP1_fastq"
 #Align these extracted RP1 reads to human genome 
 bwa mem -t 8 -M -o "$BSD_aligned_RP1_sam" "$human_gemone_fasta" "$BSD_aligned_RP1_fastq"
 #Assume one read might be aligned to different positions. Select first with the MAPQ > 20 reads and then select the RP1 alignment that have the hightest MAPQ as the representative. 
-samtools view -h -q 20 -F 260 "$BSD_aligned_RP1_sam" > $BSD_aligned_RP1_filtered_sam
+samtools view -h -q 20 -F 260 "$BSD_aligned_RP1_sam" > "$BSD_aligned_RP1_filtered_sam"

@@ -102,7 +102,7 @@ awk '{print $4}' "$intogene_file" \
 | grep -v -w -F -f /dev/stdin "$bed_file" \
 | awk '{ print $0 }' \
 | grep -Ff - "$bed_file" \
-| awk '{ print $0, "\tintergenic_region\t", "." }' > "$intergene_file"
+| awk -v OFS='\t' '{ print $0, "intergenic_region", "." }' > "$intergene_file"
 
 # === Step 4: Merge into final output ===
 cat "$intogene_file" "$intergene_file" | sort -k1,1V -k2,2n > "$output_csv"

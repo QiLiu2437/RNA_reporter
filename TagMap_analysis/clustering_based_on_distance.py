@@ -76,7 +76,7 @@ for index_p, coord_p in enumerate(coordinate_p_sorted):
         integ_first_read_coord_p = coord_p
         cluster_size_p = 1
     if index_p == len(coordinate_p_sorted) - 1:
-        integration_p.append(coord_last + (cluster_size_p,))
+        integration_p.append(coord_p + (cluster_size_p,))
     coord_last = coord_p
 
 integration_final =[]

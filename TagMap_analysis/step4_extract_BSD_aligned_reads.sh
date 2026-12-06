@@ -11,5 +11,5 @@ output_read_name="$2"
 #output_read_name = "${output_folder}/${SAMPLENAME}_BSD_aligned_read_name"
 
 # extract BSD matching read name from bowtie output
-awk -F '\t' '$3 == "BSD_noPolyA_trim5_18" {print $1}' "$input_bowtie_out" | cut -d ' ' -f 1 | sort | uniq > "$output_read_name"
+awk -F '\t' '$3 == "BSD_noPolyA_trim5_18" {print $1} $1 == "BSD_noPolyA_trim5_18" {print $3}' "$input_bowtie_out" | cut -d ' ' -f 1 | sort | uniq > "$output_read_name"
 

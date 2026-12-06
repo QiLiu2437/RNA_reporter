@@ -13,12 +13,14 @@ output_bed="$3"
 #clustering_based_on_distance.py
 clustering_python_script="$4"
 
-# Remove alignments to alternative chromosomes (containing '_') and chrY
+# Remove alignments to alternative chromosomes (containing '_'), chrY and chrM.
+# chrM is dropped because the clustering script converts the chromosome name to a
+# number and only handles chrX besides the autosomes.
 awk '{
   if(/^@/) {
     print
   } else {
-    if($3 !~ /_/ && $3 !~ /chrY/)
+    if($3 !~ /_/ && $3 !~ /chrY/ && $3 !~ /chrM/)
       print
   }
 }' "$input_sam" > "$sam_without_Y_alt_chr"
